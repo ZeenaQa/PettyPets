@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:pettypets/signupType_screen.dart';
+import 'package:pettypets/shared_screens/signupType_screen.dart';
 import 'package:pettypets/volunteer/volunteer_home_screen.dart';
 import 'package:pettypets/widgets/shared_widgets.dart';
 

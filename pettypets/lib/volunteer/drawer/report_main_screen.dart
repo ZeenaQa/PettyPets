@@ -17,7 +17,7 @@ class ReportMainScreen extends StatelessWidget {
         children: const [
           SectionHeader(title: 'Reports'),
           _ReportTile(title: 'Lost Report', screen: LostReportScreen()),
-          _ReportTile(title: 'Safety Report', screen: SafetyReportScreen()),
+          _ReportTile(title: 'Help case report', screen: SafetyReportScreen()),
           _ReportTile(title: 'Missing Pet', screen: DamageReportScreen()),
           _ReportTile(title: 'Complaint', screen: ComplaintScreen()),
         ],

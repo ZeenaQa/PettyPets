@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pettypets/shared_screens/login_screen.dart';
 
 class AppColors {
   // Single, slightly darker navy used for both primary and accents
@@ -102,6 +103,71 @@ class AppTextField extends StatelessWidget {
   }
 }
 
+class PetTypeDropdown extends StatefulWidget {
+  final String? value;
+  final ValueChanged<String?>? onChanged;
+  final List<String>? items;
+  final IconData? prefixIcon;
+  final String label;
+
+  const PetTypeDropdown({
+    super.key,
+    this.value,
+    this.onChanged,
+    this.items,
+    this.prefixIcon,
+    this.label = 'Type',
+  });
+
+  @override
+  State<PetTypeDropdown> createState() => _PetTypeDropdownState();
+}
+
+class _PetTypeDropdownState extends State<PetTypeDropdown> {
+  String? _value;
+  final List<String> _defaults = const ['Dog', 'Cat', 'Bird', 'Rabbit', 'Other'];
+
+  @override
+  void initState() {
+    super.initState();
+    _value = widget.value;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final items = (widget.items ?? _defaults)
+        .map((e) => DropdownMenuItem(value: e, child: Text(e, style: const TextStyle(fontWeight: FontWeight.w600))))
+        .toList();
+
+    return DropdownButtonFormField<String>(
+      value: _value,
+      isExpanded: true,
+      icon: const Icon(Icons.arrow_drop_down),
+      iconEnabledColor: AppColors.navy,
+      style: const TextStyle(color: AppColors.navy, fontSize: 16, fontWeight: FontWeight.w600),
+      items: items,
+      onChanged: (v) {
+        setState(() => _value = v);
+        if (widget.onChanged != null) widget.onChanged!(v);
+      },
+      decoration: InputDecoration(
+        labelText: widget.label,
+        labelStyle: const TextStyle(color: Color.fromARGB(255, 90, 103, 139)),
+        prefixIcon: widget.prefixIcon != null ? Icon(widget.prefixIcon, color: AppColors.navy) : null,
+        contentPadding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: BorderSide(color: AppColors.navy.withOpacity(0.12)),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: BorderSide(color: AppColors.navy),
+        ),
+      ),
+    );
+  }
+}
+
 class SectionHeader extends StatelessWidget {
   final String title;
   const SectionHeader({super.key, required this.title});
@@ -180,24 +246,24 @@ class AppCard extends StatelessWidget {
 }
 
 class AppDrawer extends StatelessWidget {
-  final VoidCallback onProfileTap;
-  final VoidCallback onReportTap;
-  final VoidCallback onAdoptionTap;
-  final VoidCallback onDonateTap;
-  final VoidCallback onLostTap;
-  final VoidCallback onHelpTap;
-  final VoidCallback onOfferAdoptionTap;
-  final VoidCallback onPettyPits;
+  final VoidCallback? onProfileTap;
+  final VoidCallback? onReportTap;
+  final VoidCallback? onAdoptionTap;
+  final VoidCallback? onDonateTap;
+  final VoidCallback? onLostTap;
+  final VoidCallback? onHelpTap;
+  final VoidCallback? onOfferAdoptionTap;
+  final VoidCallback? onPettyPits;
 
   const AppDrawer({
     super.key,
-    required this.onProfileTap,
-    required this.onReportTap,
-    required this.onAdoptionTap,
-    required this.onDonateTap,
-    required this.onLostTap,
-    required this.onHelpTap, required this.onOfferAdoptionTap, 
-    required this.onPettyPits,
+   this.onProfileTap,
+     this.onReportTap,
+    this.onAdoptionTap,
+   this.onDonateTap,
+    this.onLostTap,
+     this.onHelpTap, this.onOfferAdoptionTap, 
+    this.onPettyPits,
   });
 
   @override
@@ -277,18 +343,23 @@ class AppDrawer extends StatelessWidget {
           _drawerItem(
             context: context,
             icon: Icons.home,
-            title: 'Petty Pits',
+            title: 'Petty Pets',
             onTap: onPettyPits,
           ),
       Spacer(),
       Padding(
         padding: const EdgeInsets.only(bottom: 20,left: 15),
-        child: Row(
-          children: [
-            Icon( Icons.logout, color: const Color.fromARGB(202, 0, 0, 0),),
-            Text("log out", style:
-             TextStyle(color: const Color.fromARGB(199, 0, 0, 0), fontWeight: FontWeight.w600),),
-          ],
+        child: GestureDetector(
+            onTap: (){
+            Navigator.of(context).pushAndRemoveUntil(MaterialPageRoute(builder: (context) => LoginScreen()), (route) => false);
+            },
+          child: Row(
+            children: [
+              Icon( Icons.logout, color: const Color.fromARGB(202, 0, 0, 0),),
+              Text("log out", style:
+               TextStyle(color: const Color.fromARGB(199, 0, 0, 0), fontWeight: FontWeight.w600),),
+            ],
+          ),
         ),
       ),
          
@@ -300,7 +371,7 @@ Widget _drawerItem({
   required BuildContext context,
   required IconData icon,
   required String title,
-  required VoidCallback onTap,
+  required VoidCallback? onTap,
 }) {
   return Padding(
     padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
@@ -310,10 +381,10 @@ Widget _drawerItem({
       
       child: InkWell(
         borderRadius: BorderRadius.circular(14),
-        onTap: () {
+        onTap: onTap != null ? () {
           Navigator.pop(context);
           onTap();
-        },
+        } : null,
         child: ListTile(
           leading: Icon(icon, color: AppColors.navy),
           title: Text(
@@ -328,6 +399,156 @@ Widget _drawerItem({
 }
 
 }
+
+class AppDrawer2 extends StatelessWidget {
+  final VoidCallback? onProfileTap;
+ 
+  final VoidCallback? onAdoptionTap;
+  final VoidCallback? onLostTap;
+  final VoidCallback? onHelpTap;
+  final VoidCallback? onOfferAdoptionTap;
+  final VoidCallback? onPettyPits;
+
+  const AppDrawer2({
+    super.key,
+   this.onProfileTap,
+  
+    this.onAdoptionTap,
+   
+    this.onLostTap,
+     this.onHelpTap, this.onOfferAdoptionTap, 
+    this.onPettyPits,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Drawer(
+      child: Column(
+        children: [
+          DrawerHeader(
+  decoration: const BoxDecoration(color: Color(0xFF092183)),
+  child: Center(
+    child: Row(
+ 
+      children: [
+       ClipRRect(
+  borderRadius: BorderRadius.circular(40),
+  child: Image.asset(
+    'assets/WhatsApp Image 2025-12-23 at 10.29.16 AM.jpeg',
+    width: 100,
+    height: 100,
+    fit: BoxFit.cover,
+  ),
+),
+
+        const SizedBox(width: 12),
+        const Text(
+          'Petty Pets',
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: 26,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+      ],
+    ),
+  ),
+),
+
+
+          _drawerItem(
+            
+            context: context,
+            icon: Icons.person,
+            title: 'Profile',
+            onTap: onProfileTap,
+          ),
+          
+          _drawerItem(
+            context: context,
+            icon: Icons.pets,
+            title: 'Adoption',
+            onTap: onAdoptionTap,
+          ),
+          _drawerItem(
+            context: context,
+            icon: Icons.pets,
+            title: 'Offer Adoption',
+            onTap: onOfferAdoptionTap,
+          ),
+       
+          _drawerItem(
+            context: context,
+            icon: Icons.search,
+            title: 'Lost Pets List',
+            onTap: onLostTap,
+          ),
+          _drawerItem(
+            context: context,
+            icon: Icons.help_outline,
+            title: 'Help Requests',
+            onTap: onHelpTap,
+          ),
+          _drawerItem(
+            context: context,
+            icon: Icons.home,
+            title: 'Petty Pets',
+            onTap: onPettyPits,
+          ),
+      Spacer(),
+      Padding(
+        padding: const EdgeInsets.only(bottom: 20,left: 15),
+        child: GestureDetector(
+            onTap: (){
+            Navigator.of(context).pushAndRemoveUntil(MaterialPageRoute(builder: (context) => LoginScreen()), (route) => false);
+            },
+          child: Row(
+            children: [
+              Icon( Icons.logout, color: const Color.fromARGB(202, 0, 0, 0),),
+              Text("log out", style:
+               TextStyle(color: const Color.fromARGB(199, 0, 0, 0), fontWeight: FontWeight.w600),),
+            ],
+          ),
+        ),
+      ),
+         
+        ],
+      ),
+    );
+  }
+Widget _drawerItem({
+  required BuildContext context,
+  required IconData icon,
+  required String title,
+  required VoidCallback? onTap,
+}) {
+  return Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+    child: Material(
+     
+      borderRadius: BorderRadius.circular(14),
+      
+      child: InkWell(
+        borderRadius: BorderRadius.circular(14),
+        onTap: onTap != null ? () {
+          Navigator.pop(context);
+          onTap();
+        } : null,
+        child: ListTile(
+          leading: Icon(icon, color: AppColors.navy),
+          title: Text(
+            title,
+            style: const TextStyle(color: AppColors.navy),
+          ),
+          tileColor: Colors.transparent, 
+        ),
+      ),
+    ),
+  );
+}
+
+}
+
 class AppActionCard extends StatelessWidget {
   final IconData icon;
   final String label;

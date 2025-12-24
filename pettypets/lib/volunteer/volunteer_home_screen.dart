@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:pettypets/shared_screens/offer_Adoption_screen.dart';
 import 'package:pettypets/volunteer/drawer/donations_screen.dart';
-import 'package:pettypets/volunteer/drawer/help_cases_screen.dart';
-import 'package:pettypets/volunteer/drawer/lost_list_screen.dart';
-import 'package:pettypets/volunteer/drawer/petty_pets_screen.dart';
-import 'package:pettypets/volunteer/drawer/request_item_screen.dart';
-import 'package:pettypets/volunteer/drawer/offer_item_screen.dart';
-import 'package:pettypets/volunteer/drawer/report_main_screen.dart';
+import 'package:pettypets/shared_screens/help_cases_screen.dart';
+import 'package:pettypets/shared_screens/lost_list_screen.dart';
+import 'package:pettypets/shared_screens/petty_pets_screen.dart';
+import 'package:pettypets/shared_screens/request_adoption_screen.dart';
 
-import 'package:pettypets/volunteer/drawer/volunteer_prfotile_screen.dart';
+import 'package:pettypets/volunteer/drawer/report_main_screen.dart';
+import 'package:pettypets/volunteer/drawer/volunteer_profile_screen.dart';
+
 import 'package:pettypets/widgets/shared_widgets.dart';
 
 class VolunteerHomeScreen extends StatelessWidget {
@@ -32,11 +33,11 @@ class VolunteerHomeScreen extends StatelessWidget {
         },
         onAdoptionTap: () {
           Navigator.push(context,
-              MaterialPageRoute(builder: (context) => const RequestItemScreen()));
+              MaterialPageRoute(builder: (context) => const RequestAdoptionScreen()));
         },
         onOfferAdoptionTap: () { 
           Navigator.push(context,
-              MaterialPageRoute(builder: (context) => const OfferItemScreen()));
+              MaterialPageRoute(builder: (context) => const OfferAdoptionScreen()));
          },
         onDonateTap: () {
           Navigator.push(context,

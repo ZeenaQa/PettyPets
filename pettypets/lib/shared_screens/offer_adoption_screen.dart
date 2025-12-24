@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:pettypets/widgets/shared_widgets.dart';
 
-class OfferItemScreen extends StatelessWidget {
-  const OfferItemScreen({super.key});
+class OfferAdoptionScreen extends StatelessWidget {
+  const OfferAdoptionScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +31,7 @@ class OfferItemScreen extends StatelessWidget {
                       onPressed: () {},
                     ),
                     const SizedBox(height: 12),
-                    const AppTextField(label: 'Type', prefixIcon: Icons.pets),
+                    PetTypeDropdown(prefixIcon: Icons.pets),
                     const SizedBox(height: 12),
                     const AppTextField(label: 'Category', prefixIcon: Icons.category),
                     const SizedBox(height: 12),

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:pettypets/login_screen.dart';
+import 'package:pettypets/shared_screens/login_screen.dart';
 import 'package:pettypets/theme.dart';
 
 void main() {

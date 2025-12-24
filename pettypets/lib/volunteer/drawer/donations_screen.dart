@@ -11,10 +11,11 @@ class DonationsScreen extends StatefulWidget {
 class _DonationsScreenState extends State<DonationsScreen> {
   final Map<String, bool> _options = {
     'Food': false,
-    'Dry Food': false,
-    'Medical': false,
-    'Clothes / Supplies': false,
+    'Vaccinations': false,
+    'Medical treatment': false,
+    'small animal shelters': false,
   };
+  
 
   @override
   Widget build(BuildContext context) {
@@ -38,6 +39,8 @@ class _DonationsScreenState extends State<DonationsScreen> {
             const SizedBox(height: 12),
             const Text('Nearest clinic:'),
             const SizedBox(height: 12),
+              AppOutlinedButton(label: 'Attach location', icon: Icons.location_on, onPressed: () {}),
+               const SizedBox(height: 12),
             AppPrimaryButton(
               label: 'Submit Donation',
               onPressed: () {},
